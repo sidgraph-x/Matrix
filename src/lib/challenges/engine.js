@@ -101,7 +101,9 @@ function makeG(ctx, W, H, col) {
   return g;
 }
 
-/* Mount a figure into a container that holds a .plate (and optionally its controls). Returns {destroy}. */
+/* opts.cycle: for a figure shown without controls, seconds between automatic switches of its two states;
+   a slider, if it has one, sweeps its range over one full pair. */
+/* Mount a figure into a container that holds a .plate (and optionally its controls). Returns {destroy, pause, resume}. */
 export function mountFigure(el, id, opts) {
   opts = opts || {};
   const spec = VIZ[id];
@@ -125,6 +127,11 @@ export function mountFigure(el, id, opts) {
     if (!alive) return;
     const dt = Math.min(0.05, last ? (now - last) / 1000 : 0.016); last = now;
     s.t += dt;
+    if (opts.cycle && spec.toggle) s.mode = Math.floor(s.t / opts.cycle) % 2;
+    if (opts.cycle && spec.slider) {
+      const { min, max, step } = spec.slider, k = 0.5 - 0.5 * Math.cos((s.t / opts.cycle) * Math.PI * 2);
+      s.val = Math.round(lerp(min, max, k) / step) * step;
+    }
     s.mix += ((s.mode ? 1 : 0) - s.mix) * Math.min(1, dt * 3.2);
     const g = makeG(ctx, W, H, COL); g.t = s.t; g.dt = dt;
     try {
@@ -158,5 +165,9 @@ export function mountFigure(el, id, opts) {
   if (sl) sl.addEventListener("input", () => { s.val = +sl.value; const o = el.querySelector(".sval"); if (o) o.textContent = spec.slider.fmt ? spec.slider.fmt(s.val) : s.val; redraw(); }, sig);
   const bt = el.querySelector("[data-act]");
   if (bt) bt.addEventListener("click", () => { s.btn++; if (spec.onButton) spec.onButton(s); redraw(); }, sig);
-  return { destroy() { alive = false; cancelAnimationFrame(raf); ro.disconnect(); ac.abort(); cv.remove(); } };
+  return {
+    pause() { cancelAnimationFrame(raf); raf = 0; last = 0; },
+    resume() { if (alive && !raf && !opts.still && !reduce) raf = requestAnimationFrame(frame); },
+    destroy() { alive = false; cancelAnimationFrame(raf); ro.disconnect(); ac.abort(); cv.remove(); },
+  };
 }

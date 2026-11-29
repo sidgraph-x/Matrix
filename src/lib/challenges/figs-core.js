@@ -385,23 +385,24 @@ defViz("B5", {
   caption: "To block a voltage V, a power transistor needs a drift layer of thickness W = 2V/Ec at doping N = εEc²/2qV. Silicon carbide's critical field is about 8× silicon's, so the layer is ~8× thinner and far more heavily doped: ideal drift resistance drops by more than 100×. Unipolar one-dimensional limit; Ec(Si) 0.3 MV/cm, Ec(SiC) 2.5 MV/cm, typical mobilities.",
   draw(g, s) {
     const { W, H, col } = g; g.clear();
+    const narrow = W < 760; // the table beside the drawing needs the room
     const M = [{ n: "Si", Ec: 3e5, eps: 11.7, mu: 1350 }, { n: "4H-SiC", Ec: 2.5e6, eps: 9.7, mu: 900 }];
     const V = s.val, f = (m) => ({ W: (2 * V) / m.Ec, N: (m.eps * 8.854e-14 * m.Ec * m.Ec) / (2 * 1.602e-19 * V), R: (4 * V * V) / (m.eps * 8.854e-14 * m.mu * m.Ec ** 3) });
     const r0 = f(M[0]), r1 = f(M[1]), Wmax = (2 * 3300) / 3e5;
     const Wd = lerp(r0.W, r1.W, s.mix);
-    const x0 = W * (g.narrow ? 0.3 : 0.12), dw = Math.min(W * (g.narrow ? 0.36 : 0.3), 260), top = H * 0.12, full = H * 0.7;
+    const x0 = W * (narrow ? 0.3 : 0.12), dw = Math.min(W * (narrow ? 0.36 : 0.3), 260), top = H * 0.12, full = H * 0.7;
     const hd = Math.max(6, (Wd / Wmax) * full);
     g.rect(x0, top, dw, 18, col.faint, col.ink); g.text("source · p-body", x0 + dw / 2, top + 9, { align: "center", size: 10.5 });
-    g.rect(x0, top + 18, dw, hd, col.soft, col.ink, 1, 0.55); g.text("n⁻ drift layer", x0 + dw / 2, top + 18 + hd / 2, { align: "center" });
+    g.rect(x0, top + 18, dw, hd, col.soft, col.ink, 1, 0.55); if (hd > 15) g.text("n⁻ drift layer", x0 + dw / 2, top + 18 + hd / 2, { align: "center" });
     g.rect(x0, top + 18 + hd, dw, 24, col.faint, col.ink); g.text("n⁺ substrate · drain", x0 + dw / 2, top + 30 + hd, { align: "center", size: 10.5 });
     g.line(x0 - 12, top + 18, x0 - 12, top + 18 + hd, col.ink, 1); g.text(`W = ${(Wd * 1e4).toFixed(Wd * 1e4 < 20 ? 1 : 0)} µm`, x0 - 16, top + 18 + hd / 2, { align: "right" });
-    const fx = x0 + dw + 40, fw = Math.min(W * 0.18, 170);
+    const fx = x0 + dw + 40, fw = Math.min(W * 0.18, 170, W - fx - 28);
     g.line(fx, top + 18, fx, top + 18 + hd, col.mute); g.text("E(x)", fx, top + 6, { color: col.mute });
     g.poly([[fx, top + 18], [fx + fw, top + 18], [fx, top + 18 + hd]], col.acc, 2, { close: true, fill: col.acc, alpha: 0.12 });
     g.text("Ec", fx + fw + 6, top + 18, { color: col.acc });
-    const tx = g.narrow ? x0 : Math.max(fx + fw + 60, W * 0.62), ty = g.narrow ? top + full + 70 : top + 20;
+    const tx = narrow ? x0 : Math.max(fx + fw + 60, W * 0.62), ty = narrow ? top + full + 70 : top + 20;
     const rows = [["", "Si", "4H-SiC"], ["drift thickness", (r0.W * 1e4).toFixed(0) + " µm", (r1.W * 1e4).toFixed(1) + " µm"], ["doping", r0.N.toExponential(1) + " cm⁻³", r1.N.toExponential(1) + " cm⁻³"], ["ideal R·A", (r0.R * 1000).toFixed(0) + " mΩ·cm²", (r1.R * 1000).toFixed(2) + " mΩ·cm²"], ["ratio", "", Math.round(r0.R / r1.R) + "× lower"]];
-    if (!g.narrow) rows.forEach((r, i) => { g.text(r[0], tx, ty + i * 24, { color: col.mute }); g.text(r[1], tx + 130, ty + i * 24, { weight: s.mode === 0 && i ? 600 : 400 }); g.text(r[2], tx + 260, ty + i * 24, { weight: s.mode === 1 && i ? 600 : 400, color: i ? col.acc : col.ink }); });
+    if (!narrow) rows.forEach((r, i) => { g.text(r[0], tx, ty + i * 24, { color: col.mute }); g.text(r[1], tx + 130, ty + i * 24, { weight: s.mode === 0 && i ? 600 : 400 }); g.text(r[2], tx + 260, ty + i * 24, { weight: s.mode === 1 && i ? 600 : 400, color: i ? col.acc : col.ink }); });
     g.corner(`${M[s.mode].n} vertical MOSFET · ${V} V class`, "bl");
   },
 });

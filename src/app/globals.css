@@ -22,7 +22,7 @@
   --color-ember-deep: #b8461b;
   --color-brass: #d9a55b;
 
-  /* legacy names still used by blog components */
+  /* legacy aliases */
   --color-background: #f3efe7;
   --color-foreground: #191714;
   --color-surface: #f8f5ef;
@@ -94,39 +94,6 @@ body {
 .flow { animation: flow 1s linear infinite; }
 .blink { animation: blink 2.4s ease-in-out infinite; }
 .breathe { animation: breathe 3.2s ease-in-out infinite; }
-
-/* ── Blog prose ── */
-.prose-matrix { font-family: var(--font-sans); color: var(--color-ink); font-size: 18px; line-height: 1.75; }
-.prose-matrix h1, .prose-matrix h2, .prose-matrix h3, .prose-matrix h4 {
-  font-family: var(--font-serif); font-weight: 400; letter-spacing: -0.015em; color: var(--color-ink);
-  margin-top: 2.2em; margin-bottom: 0.6em; line-height: 1.15;
-}
-.prose-matrix h1 { font-size: 2.2em; }
-.prose-matrix h2 { font-size: 1.75em; }
-.prose-matrix h3 { font-size: 1.35em; }
-.prose-matrix h4 { font-size: 1.15em; color: var(--color-ink-2); }
-.prose-matrix p { margin-bottom: 1.4em; color: var(--color-ink-2); }
-.prose-matrix a { color: var(--color-ember-deep); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #b8461b55; }
-.prose-matrix a:hover { text-decoration-color: currentColor; }
-.prose-matrix strong { color: var(--color-ink); font-weight: 600; }
-.prose-matrix em { font-style: italic; }
-.prose-matrix ul, .prose-matrix ol { margin-bottom: 1.4em; padding-left: 1.4em; color: var(--color-ink-2); }
-.prose-matrix ul { list-style: disc; }
-.prose-matrix ol { list-style: decimal; }
-.prose-matrix li { margin-bottom: 0.45em; }
-.prose-matrix ul li::marker { color: var(--color-ember-deep); }
-.prose-matrix ol li::marker { color: var(--color-mute); font-family: var(--font-mono); font-size: 0.85em; }
-.prose-matrix blockquote { border-left: 2px solid var(--color-ember-deep); padding-left: 1.25em; margin: 1.6em 0; color: var(--color-ink-2); font-family: var(--font-serif); font-size: 1.2em; line-height: 1.5; }
-.prose-matrix code { font-family: var(--font-mono); font-size: 0.85em; background: var(--color-sand); padding: 0.12em 0.38em; border-radius: 3px; color: var(--color-ink); }
-.prose-matrix pre { background: var(--color-night); color: var(--color-night-ink); padding: 1.25em; margin: 1.6em 0; overflow-x: auto; font-size: 0.85em; line-height: 1.7; border-radius: 4px; }
-.prose-matrix pre code { background: none; padding: 0; color: inherit; }
-.prose-matrix hr { border: none; border-top: 1px solid var(--color-rule); margin: 2.5em 0; }
-.prose-matrix img { width: 100%; max-width: 100%; border-radius: 4px; margin: 1.6em 0; display: block; }
-.prose-matrix table { width: 100%; border-collapse: collapse; margin: 1.6em 0; font-size: 0.9em; display: block; overflow-x: auto; }
-.prose-matrix th { font-weight: 600; color: var(--color-ink); text-align: left; padding: 0.7em 1em 0.7em 0; border-bottom: 1px solid var(--color-ink); }
-.prose-matrix td { padding: 0.7em 1em 0.7em 0; border-bottom: 1px solid var(--color-rule); color: var(--color-ink-2); vertical-align: top; }
-.prose-matrix sup { font-size: 0.75em; color: var(--color-ember-deep); }
-.prose-matrix .footnotes { margin-top: 3em; padding-top: 1.5em; border-top: 1px solid var(--color-rule); font-size: 0.875em; color: var(--color-mute); }
 
 /* figure state changes */
 .ly { transition: opacity .45s ease; }

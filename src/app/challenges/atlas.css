@@ -12,10 +12,10 @@
   --atlas-title:var(--font-newsreader),Georgia,serif;
   --atlas-mono:var(--font-plex-mono),"IBM Plex Mono",ui-monospace,Menlo,monospace;
   min-height:100vh;background:var(--bg);color:var(--ink);font:15.5px/1.6 var(--atlas-sans);-webkit-font-smoothing:antialiased}
-html:has(.atlas),body:has(.atlas){background:#f3efe7}
-html:has(.atlas) ::-webkit-scrollbar-track{background:#f3efe7}
-html:has(.atlas) ::-webkit-scrollbar-thumb{background:#d8d8d4}
-html:has(.atlas) ::-webkit-scrollbar-thumb:hover{background:#2f66d0}
+html:has(.atlas:not(.atlas-embed)),body:has(.atlas:not(.atlas-embed)){background:#f3efe7}
+html:has(.atlas:not(.atlas-embed)) ::-webkit-scrollbar-track{background:#f3efe7}
+html:has(.atlas:not(.atlas-embed)) ::-webkit-scrollbar-thumb{background:#d8d8d4}
+html:has(.atlas:not(.atlas-embed)) ::-webkit-scrollbar-thumb:hover{background:#2f66d0}
 .atlas ::selection{background:#dbe6f8;color:#111214}
 
 /* browser defaults that Tailwind preflight removes */

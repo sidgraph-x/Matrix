@@ -640,7 +640,7 @@ defViz("4.3", {
     else { const rq = 0.62, P2 = []; for (let k = 0; k <= 100; k++) { const a = (k / 100) * 6.283; P2.push([ax.X(s.ds + rq * 1.4 * Math.cos(a)), ax.Y(rq * 1.6 * Math.sin(a))]); } g.poly(P2, col.acc, 2); }
     s.tr.forEach((t) => g.poly(t.path.map(([d, w]) => [ax.X(clamp(d, -2.2, 4)), ax.Y(clamp(w, -3, 3))]), col.ink, 0.8));
     g.dot(ax.X(s.ds), ax.Y(0), 5, col.ink); g.hole(ax.X(s.sad), ax.Y(0), 5, col.warm);
-    g.text("saddle (loss of synchronism)", ax.X(s.sad) + 8, ax.Y(0) - 14, { color: col.warm });
+    g.text(W < 720 ? "saddle" : "saddle (loss of synchronism)", ax.X(s.sad) + 8, ax.Y(0) - 14, { color: col.warm });
     g.text(s.mix > 0.5 ? "certified ≈ most of the true region" : "certified: small ellipse", b.x + b.w, b.y + 6, { align: "right", weight: 600 });
   },
 });
@@ -727,11 +727,12 @@ defViz("4.6", {
     for (let k = 0; k < T; k++) { const h = (k / 4) % 24; s.inf.push(0.28 + 0.1 * Math.sin(((h - 10) / 24) * 6.283)); s.tr.push(0.5); s.ba.push(0.12); const stress = (k >= 17 * 4 && k < 20 * 4) || (k >= 41 * 4 && k < 44 * 4); s.lim.push(stress ? 0.75 : 1.0); }
     const flex = (k) => s.lim[k] < 1;
     s.F = { tr: s.tr.map((v, k) => (flex(k) ? v * 0.6 : v)), ba: [] }; let debt = 0;
-    s.ba.forEach((v, k) => { if (flex(k)) { debt += v; s.F.ba.push(0); } else { const extra = Math.min(debt, 0.1); debt -= extra; s.F.ba.push(v + extra); } });
+    s.ba.forEach((v, k) => { if (flex(k)) { debt += v; s.F.ba.push(0); } else { const extra = Math.max(0, Math.min(debt, 0.1, s.lim[k] - s.inf[k] - s.tr[k] - v)); debt -= extra; s.F.ba.push(v + extra); } });
   },
   draw(g, s) {
     const { W, H, col } = g; g.clear();
-    const T = s.inf.length, b = { x: 56, y: H * 0.12, w: W - 80, h: H * 0.7 };
+    const T = s.inf.length, b = { x: 56, y: Math.max(H * 0.12, 50), w: W - 80, h: 0 };
+    b.h = H * 0.82 - b.y;
     const ax = g.axes(b, [0, T], [0, 1.15], { xt: [0, 48, 96, 144, 192], xf: (v) => v / 4 + " h", yt: [0, 0.5, 1], yf: (v) => (v * 100).toFixed(0) + "%", yl: "campus power (% of connection)" });
     for (let k = 0; k < T; k++) if (s.lim[k] < 1) g.rect(ax.X(k), b.y, ax.X(k + 1) - ax.X(k) + 0.5, b.h, col.warm, null, 0, 0.12);
     const tr = s.mix > 0.5 ? s.F.tr : s.tr, ba = s.mix > 0.5 ? s.F.ba : s.ba;
@@ -742,7 +743,7 @@ defViz("4.6", {
     g.poly(s.lim.map((v, k) => [ax.X(k), ax.Y(v)]), col.ink, 1.6);
     const over = s.lim.map((v, k) => s.inf[k] + tr[k] + ba[k] - v).filter((x) => x > 0.001).length;
     const lost = (s.tr.reduce((a, v) => a + v, 0) - tr.reduce((a, v) => a + v, 0)) / s.tr.reduce((a, v) => a + v, 0) * 100;
-    g.text(s.mix > 0.5 ? `0 hours over limit · training throughput −${lost.toFixed(1)}% · inference 100%` : `${over / 4} hours over the grid limit`, W - 20, H * 0.05, { align: "right", weight: 600, color: s.mix > 0.5 ? col.acc : col.warm });
+    g.text(s.mix > 0.5 ? (g.narrow ? `${over / 4} hours over limit · training −${lost.toFixed(1)}%` : `${over / 4} hours over limit · training throughput −${lost.toFixed(1)}% · inference 100%`) : `${over / 4} hours over the grid limit`, W - 20, H * 0.05, { align: "right", weight: 600, color: s.mix > 0.5 ? col.acc : col.warm });
     g.text("grid limit", ax.X(T) - 4, ax.Y(1) - 10, { align: "right", color: col.mute });
   },
 });
