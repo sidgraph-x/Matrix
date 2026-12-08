@@ -9,6 +9,7 @@ import Telemetry from "@/components/home/Telemetry";
 import OrbitView from "@/components/home/OrbitView";
 import LearningLoop from "@/components/home/LearningLoop";
 import { Layer, Scene } from "@/components/home/parallax";
+import Hero3D from "@/components/home/hero3d/Hero3D";
 
 /* Until there is a contact inbox, every request goes to the founder's X account. */
 const CONTACT = "https://x.com/sidgraph";
@@ -47,8 +48,8 @@ function LayerRow({ id, n, name, head, body, children, flip = false }: { id: str
 }
 
 export const metadata: Metadata = {
-  title: "The Matrix Node — energy, compute, link and intelligence in one machine",
-  description: "Inside the Matrix Node: its own power, its own silicon, a link to the world and a model that learns your taste.",
+  title: "The SSSI Node — energy, compute, link and intelligence in one machine",
+  description: "Inside the SSSI Node: its own power, its own silicon, a link to the world and a model that learns your taste.",
 };
 
 function fmt(d: string) {
@@ -61,11 +62,11 @@ export default function NodePage() {
   return (
     <>
       {/* PRODUCT */}
-      <section className="pt-[clamp(64px,10vw,120px)] pb-[clamp(80px,10vw,120px)]">
+      <section className="pt-[clamp(64px,10vw,120px)] pb-[clamp(40px,5vw,64px)]">
         <div className="wrap flex flex-wrap items-start gap-x-20 gap-y-8">
           <div className="flex flex-[1_1_420px] flex-col gap-3">
             <span className="label text-mute">Product</span>
-            <h1 className="serif m-0 text-[clamp(40px,5vw,68px)] leading-[1.04]">Introducing the Matrix Node</h1>
+            <h1 className="serif m-0 text-[clamp(40px,5vw,68px)] leading-[1.04]">Introducing the SSSI Node</h1>
           </div>
           <div className="flex flex-[1_1_440px] flex-col gap-7">
             <p className="m-0 text-[19px] leading-[1.6] text-ink-2">A full-stack personal intelligence in one machine. It brings its own energy and its own silicon, links to the world by fiber or satellite, and runs a model that learns your taste and never leaves your hands.</p>
@@ -73,6 +74,15 @@ export default function NodePage() {
               <Link href="#node" className="btn btn-ink">Explore the Node</Link>
               <Link href="#access" className="btn btn-line">Request access</Link>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* BANNER: the Node's story from sunlight to taste, as a 3D panorama */}
+      <section aria-label="From sunlight to taste, in five chapters" className="pb-[clamp(80px,10vw,128px)]">
+        <div className="wrap-wide">
+          <div className="hero-rise overflow-hidden rounded-[6px] bg-night shadow-[0_40px_80px_-40px_rgba(25,23,20,.55)]">
+            <Hero3D />
           </div>
         </div>
       </section>
@@ -216,7 +226,7 @@ export default function NodePage() {
           <div className="grid gap-5 md:grid-cols-3">
             <div className="flex min-h-[280px] flex-col gap-5 rounded-[4px] bg-night p-9 text-night-ink">
               <span className="label text-[#9a907f]">Node</span>
-              <span className="serif text-[32px] leading-[1.15]">Request a Matrix Node for your home, lab or site.</span>
+              <span className="serif text-[32px] leading-[1.15]">Request an SSSI Node for your home, lab or site.</span>
               <a href={CONTACT} target="_blank" rel="noopener noreferrer" className="btn btn-ember mt-auto self-start">Request access</a>
             </div>
             <div className="flex min-h-[280px] flex-col gap-5 rounded-[4px] bg-sand p-9">

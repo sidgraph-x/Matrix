@@ -25,7 +25,7 @@ export const CHAPTERS: Chapter[] = [
     id: "energy",
     name: "Energy",
     claim: "Energy isn’t scarce. Capturing it is.",
-    line: "The sun delivers about 9,000 times the power humanity uses. Matrix builds the systems that capture it, store it and spend it well: tandem solar, enhanced geothermal, storage, power electronics, and fusion research.",
+    line: "The sun delivers about 9,000 times the power humanity uses. SSSI PBC builds the systems that capture it, store it and spend it well: tandem solar, enhanced geothermal, storage, power electronics, and fusion research.",
     stat: "Sunlight ≈ 173,000 TW · humanity ≈ 19 TW",
     readout: {
       kind: "bars",

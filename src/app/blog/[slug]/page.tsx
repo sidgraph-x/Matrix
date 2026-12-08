@@ -16,7 +16,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = getPostBySlug((await params).slug);
   if (!post) return {};
-  return { title: `${post.title} — Matrix`, description: post.description };
+  return { title: `${post.title} — SSSI PBC`, description: post.description };
 }
 
 function formatDate(dateStr: string) {

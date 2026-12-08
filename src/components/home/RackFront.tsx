@@ -1,4 +1,4 @@
-/* Front elevation of one Matrix compute rack, drawn like a product render:
+/* Front elevation of one SSSI compute rack, drawn like a product render:
    powder-coated frame and punched rails, a management switch, two fabric switches,
    six 4U liquid-cooled GPU servers with perforated bezels, two NVMe shelves and the DC power shelf.
    Copper supply and brass return manifolds run down the sides with a quick-connect pair per server. */
@@ -126,7 +126,7 @@ export default function RackFront({ className }: { className?: string }) {
   const gpus = units.filter((u) => u.kind === "gpu");
 
   return (
-    <svg viewBox="0 0 440 760" className={className} style={{ display: "block", width: "100%", height: "auto" }} role="img" aria-label="Front of a Matrix compute rack: a management switch, two fabric switches, six liquid-cooled GPU servers with live load bars, two NVMe storage shelves and a 48-volt DC power shelf, with copper supply and brass return coolant manifolds down either side.">
+    <svg viewBox="0 0 440 760" className={className} style={{ display: "block", width: "100%", height: "auto" }} role="img" aria-label="Front of an SSSI compute rack: a management switch, two fabric switches, six liquid-cooled GPU servers with live load bars, two NVMe storage shelves and a 48-volt DC power shelf, with copper supply and brass return coolant manifolds down either side.">
       <defs>
         <linearGradient id="rk-frame" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#1a1815" /><stop offset=".06" stopColor="#3c3731" /><stop offset=".12" stopColor="#23201c" /><stop offset=".88" stopColor="#23201c" /><stop offset=".94" stopColor="#36312b" /><stop offset="1" stopColor="#161411" /></linearGradient>
         <linearGradient id="rk-face" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#4d4842" /><stop offset=".5" stopColor="#38342f" /><stop offset="1" stopColor="#2a2723" /></linearGradient>

@@ -15,10 +15,10 @@ const newsreader = Newsreader({
 });
 
 export const metadata: Metadata = {
-  title: "Matrix — a research lab for energy, taste and intelligence",
+  title: "SSSI PBC — a research lab for energy, taste and intelligence",
   description:
-    "Matrix studies the full stack of personal intelligence: its own energy, its own silicon, its own link to the world, and a model that learns its user. We build it into one machine, the Matrix Node.",
-  icons: { icon: "/fav.png" },
+    "SSSI PBC studies the full stack of personal intelligence: its own energy, its own silicon, its own link to the world, and a model that learns its user. We build it into one machine, the SSSI Node.",
+  icons: { icon: "/fav.svg" },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
