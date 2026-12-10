@@ -102,7 +102,7 @@ export default function ErasStage({ className = "" }: { className?: string }) {
           type="button"
           aria-pressed={paused}
           onClick={() => setPaused((p) => !p)}
-          className="absolute top-[68px] right-5 z-10 min-h-9 rounded-full md:top-auto md:right-3 md:bottom-3 bg-night/80 px-3.5 text-[13px] text-night-ink backdrop-blur-sm transition-colors hover:bg-night"
+          className="absolute top-5 right-5 z-10 min-h-9 rounded-full md:top-4 md:right-4 bg-night/80 px-3.5 text-[13px] text-night-ink backdrop-blur-sm transition-colors hover:bg-night"
         >
           {paused ? "Play motion" : "Pause motion"}
         </button>

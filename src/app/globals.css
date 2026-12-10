@@ -111,3 +111,6 @@ body {
 /* hero motion */
 @keyframes hm-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 .hm-bar { animation: hm-bar linear both; }
+
+/* the two white text boxes on the landing page, and the manifesto page, are set in Helvetica */
+.helvetica { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
