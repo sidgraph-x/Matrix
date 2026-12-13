@@ -79,15 +79,25 @@ export default function LandingOverlay() {
           <p className="m-0 max-w-[50ch] text-[clamp(15px,1.1vw,17px)] leading-[1.55] text-neutral-700">
             SSSI PBC is a research lab focused on building meta-cognition systems that enable right to safe intelligence for every human, which learns, understands and stays with you.
           </p>
-          <a
-            href="/manifesto"
-            onClick={show}
-            aria-expanded={open}
-            aria-controls="manifesto-panel"
-            className="inline-flex min-h-11 w-fit items-center rounded-[3px] border border-black px-5 text-[15px] font-medium text-black no-underline hover:bg-black hover:text-white"
-          >
-            Read Our Manifesto
-          </a>
+          <div className="flex flex-wrap gap-3">
+            <a
+              href="https://calendar.app.google/F6dGivAPtY61of7k8"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 w-fit items-center rounded-[3px] border border-black bg-black px-5 text-[15px] font-medium text-white no-underline hover:bg-white hover:text-black"
+            >
+              Schedule A Call
+            </a>
+            <a
+              href="/manifesto"
+              onClick={show}
+              aria-expanded={open}
+              aria-controls="manifesto-panel"
+              className="inline-flex min-h-11 w-fit items-center rounded-[3px] border border-black px-5 text-[15px] font-medium text-black no-underline hover:bg-black hover:text-white"
+            >
+              Read Our Manifesto
+            </a>
+          </div>
           <p className="m-0 border-t border-black/15 pt-4 text-[13px] text-neutral-600">© 2026 SSSI PBC</p>
         </div>
       </section>
