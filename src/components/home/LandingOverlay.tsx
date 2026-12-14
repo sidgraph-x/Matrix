@@ -64,20 +64,20 @@ export default function LandingOverlay() {
   return (
     <>
       <header className="absolute inset-x-0 top-0 z-20 flex items-start justify-between gap-6 px-5 pt-5 md:pr-[calc(4%+20px)] md:pl-[calc(4%+28px)] md:pt-[clamp(28px,5vh,64px)]">
-        <Link href="/" className="flex items-center gap-[0.28em] whitespace-nowrap text-[clamp(32px,6.4vw,104px)] leading-none text-white no-underline [filter:drop-shadow(0_2px_14px_rgba(0,0,0,.55))]">
+        <Link href="/" className="flex items-center gap-[0.28em] whitespace-nowrap text-[clamp(20px,3.2vw,56px)] leading-none text-white no-underline [filter:drop-shadow(0_2px_14px_rgba(0,0,0,.55))]">
           <Mark size="0.8em" />
-          <span className="font-serif tracking-[-0.02em]">SSSI PBC</span>
+          <span className="font-serif tracking-[-0.02em]">Matrix Intelligence PBC</span>
         </Link>
       </header>
 
       <section className="helvetica absolute inset-x-0 bottom-0 bg-white text-black md:right-auto md:left-[4%] md:w-[min(600px,36%)]">
         <div className="flex flex-col gap-5 p-[clamp(24px,2.6vw,40px)]">
           <h1 className="m-0 text-balance text-[clamp(28px,2.6vw,40px)] font-bold leading-[1.08] tracking-[-0.01em]">
-            Safe Sustainable Super Intelligence for Humankind
+            Matrix Intelligence for Humankind
           </h1>
           <p className="-mt-2 m-0 text-[clamp(19px,1.6vw,24px)] leading-[1.25]">World beyond scarcity!</p>
           <p className="m-0 max-w-[50ch] text-[clamp(15px,1.1vw,17px)] leading-[1.55] text-neutral-700">
-            SSSI PBC is a research lab focused on building meta-cognition systems that enable right to safe intelligence for every human, which learns, understands and stays with you.
+            Matrix Intelligence PBC is a research lab focused on building meta-cognition systems that enable right to safe intelligence for every human, which learns, understands and stays with you.
           </p>
           <div className="flex flex-wrap gap-3">
             <a
@@ -98,7 +98,7 @@ export default function LandingOverlay() {
               Read Our Manifesto
             </a>
           </div>
-          <p className="m-0 border-t border-black/15 pt-4 text-[13px] text-neutral-600">© 2026 SSSI PBC</p>
+          <p className="m-0 border-t border-black/15 pt-4 text-[13px] text-neutral-600">© 2026 Matrix Intelligence PBC</p>
         </div>
       </section>
 

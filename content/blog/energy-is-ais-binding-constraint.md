@@ -216,11 +216,11 @@ For anyone building with AI, four things follow.
 
 ## Why we start from energy
 
-For SSSI PBC, the same evidence says where to work. If the scarcity is one of place, hour and pace, the most valuable compute brings its own power and can flex.
+For Matrix Intelligence PBC, the same evidence says where to work. If the scarcity is one of place, hour and pace, the most valuable compute brings its own power and can flex.
 
 Two facts point the same way. Solar and batteries are the one part of the supply chain that is not sold out, and the IEA already expects [20–25 GW of batteries inside data centres](#note-dc-batteries) by 2030. And the rules most likely to resolve the crunch, [flexible and curtailable connections](#note-flex), reward machines that can slow down when the grid is tight.
 
-That is why we start from energy. The [SSSI Node](/node) brings its own generation and storage, and our research schedules learning around the energy a machine actually has: moving work to the hours and places where power is abundant, and backing off when it is not. Compute built that way has a shorter path to power, and leans less on the grid it shares with everyone else.
+That is why we start from energy. The [Matrix Intelligence Node](/node) brings its own generation and storage, and our research schedules learning around the energy a machine actually has: moving work to the hours and places where power is abundant, and backing off when it is not. Compute built that way has a shorter path to power, and leans less on the grid it shares with everyone else.
 
 Energy is AI's binding constraint. Demand is growing faster than the plants, grids and equipment that deliver power can be built, so energy is already scarce where AI needs it, and through the rest of this decade it will get scarcer before it gets easier. AI will have to compete for it with everything else people need power for.
 
@@ -242,7 +242,7 @@ Some 2026 figures come from secondary aggregators rather than primary documents:
 
 ---
 
-SSSI PBC is a research lab for energy, taste and intelligence. If you work on interconnection, on-site power or energy-aware scheduling, [we should talk](https://x.com/sidgraph).
+Matrix Intelligence PBC is a research lab for energy, taste and intelligence. If you work on interconnection, on-site power or energy-aware scheduling, [we should talk](https://x.com/sidgraph).
 
 <!-- notes -->
 

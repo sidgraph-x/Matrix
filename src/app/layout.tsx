@@ -15,9 +15,9 @@ const newsreader = Newsreader({
 });
 
 export const metadata: Metadata = {
-  title: "SSSI PBC — a research lab for energy, taste and intelligence",
+  title: "Matrix Intelligence PBC — a research lab for energy, taste and intelligence",
   description:
-    "SSSI PBC studies the full stack of personal intelligence: its own energy, its own silicon, its own link to the world, and a model that learns its user. We build it into one machine, the SSSI Node.",
+    "Matrix Intelligence PBC studies the full stack of personal intelligence: its own energy, its own silicon, its own link to the world, and a model that learns its user. We build it into one machine, the Matrix Intelligence Node.",
   icons: { icon: "/fav.svg" },
 };
 

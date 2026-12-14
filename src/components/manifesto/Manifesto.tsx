@@ -21,7 +21,7 @@ export function ManifestoHeader({ compact = false, id, level = 1 }: { compact?: 
   return (
     <header className={`flex flex-col ${compact ? "gap-1.5 pb-5" : "gap-3 pb-8"}`}>
       <H id={id} className={`m-0 text-balance font-bold leading-[1.1] tracking-[-0.01em] text-black ${compact ? "text-[clamp(26px,2.2vw,34px)]" : "text-[clamp(34px,4.4vw,52px)]"}`}>
-        Safe Sustainable Superintelligence for Human Kind
+        Matrix Intelligence for Human Kind
       </H>
       <p className={`m-0 leading-[1.3] text-black ${compact ? "text-[clamp(18px,1.4vw,21px)]" : "text-[clamp(20px,2vw,24px)]"}`}>World beyond scarcity</p>
       <p className="m-0 mt-1 text-[14px] text-neutral-600">
@@ -36,7 +36,7 @@ export function ManifestoBody({ compact = false }: { compact?: boolean }) {
   return (
     <div className={`text-neutral-800 [&_p]:m-0 ${compact ? "text-[15px] leading-[1.55] lg:columns-2 lg:gap-x-10 [&>*+*]:!mt-3" : "flex flex-col gap-5 text-[18px] leading-[1.65]"}`}>
       <p className="font-bold text-black">
-        SSSI PBC is a research lab focused on building S3I, a metacognitive system that trains specialised models for the people and organisations they work with. We believe every human has a right to safe and sustainable intelligence.
+        Matrix Intelligence PBC is a research lab focused on building S3I, a metacognitive system that trains specialised models for the people and organisations they work with. We believe every human has a right to safe and sustainable intelligence.
       </p>
       {BODY.map((p) => <p key={p.slice(0, 24)}>{p}</p>)}
 
@@ -48,7 +48,7 @@ export function ManifestoBody({ compact = false }: { compact?: boolean }) {
       </aside>
 
       <footer className={`flex break-inside-avoid flex-col gap-1 border-t border-black/15 text-[14px] ${compact ? "pt-3.5" : "mt-8 pt-6"}`}>
-        <p className="text-black">Safe Sustainable Superintelligence PBC. ©2026</p>
+        <p className="text-black">Matrix Intelligence PBC. ©2026</p>
         <p className="text-neutral-600">
           Founded by: {person("Sarthak Kapil", "https://x.com/thesisofsarthak")} and {person("Siddhant Saxena", "https://x.com/sidgraph")}
         </p>

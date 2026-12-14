@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { ManifestoBody, ManifestoHeader } from "@/components/manifesto/Manifesto";
 
 export const metadata: Metadata = {
-  title: "Manifesto — SSSI PBC",
-  description: "SSSI PBC is a research lab focused on building S3I, a metacognitive system that trains specialised models for the people and organisations they work with. We believe every human has a right to safe and sustainable intelligence.",
+  title: "Manifesto — Matrix Intelligence PBC",
+  description: "Matrix Intelligence PBC is a research lab focused on building S3I, a metacognitive system that trains specialised models for the people and organisations they work with. We believe every human has a right to safe and sustainable intelligence.",
 };
 
 export default function Manifesto() {

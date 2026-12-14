@@ -1,6 +1,6 @@
 "use client";
 
-/* The SSSI Node in isometric section: battery skid, compute hall, roof deck
+/* The Matrix Intelligence Node in isometric section: battery skid, compute hall, roof deck
    (solar, dry coolers, dish) and the glass intelligence layer.
    Geometry is ported from the redesign's NodeCore plate; layer offsets are motion values,
    so the same drawing can sit assembled in a landscape or come apart on scroll. */
@@ -17,7 +17,7 @@ export default function NodeIso({
   labels = true,
   intel = true,
   className,
-  title = "The SSSI Node: a battery skid at the base, a compute hall, a roof deck with solar, dry coolers and a satellite dish, and a glass intelligence layer above.",
+  title = "The Matrix Intelligence Node: a battery skid at the base, a compute hall, a roof deck with solar, dry coolers and a satellite dish, and a glass intelligence layer above.",
 }: {
   /** 0 = assembled, 1 = fully exploded */
   ex: MotionValue<number>;

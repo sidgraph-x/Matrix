@@ -6,7 +6,7 @@ const A = "#FF6B2C";
 export default function EnergyPath() {
   return (
     <figure className="m-0 flex flex-col gap-3 rounded-[8px] border border-[#d3cabc] bg-clay p-[clamp(16px,2.4vw,28px)] text-ink">
-      <svg viewBox="0 0 1200 540" className="block h-auto w-full" role="img" aria-label="Energy path inside an SSSI Node: a source feeds storage, storage feeds compute, compute feeds the intelligence layer, and an optional grid connection trades power with storage. Below, an illustrative day: generation peaks at midday, battery charge rises and drains overnight, compute load stays steady.">
+      <svg viewBox="0 0 1200 540" className="block h-auto w-full" role="img" aria-label="Energy path inside a Matrix Intelligence Node: a source feeds storage, storage feeds compute, compute feeds the intelligence layer, and an optional grid connection trades power with storage. Below, an illustrative day: generation peaks at midday, battery charge rises and drains overnight, compute load stays steady.">
 <g fill="none" strokeLinecap="round">
 <path d="M194 200H386M514 200H706M834 200H1006" stroke="#D3CABC" strokeWidth="20"/>
 <path className="ef-flow" d="M194 200H386M514 194H706" stroke={A} strokeWidth="4" strokeDasharray="2 14"/>
