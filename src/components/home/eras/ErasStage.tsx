@@ -68,6 +68,11 @@ export default function ErasStage({ className = "" }: { className?: string }) {
     };
   }, []);
 
+  // other moving parts of the page (the rollout tree) follow the Pause motion button
+  useEffect(() => {
+    dispatchEvent(new CustomEvent("eras:motion", { detail: paused }));
+  }, [paused]);
+
   // run the clock; it stops while paused, with reduced motion, and (by the browser) in hidden tabs
   const still = paused || reduce || freeze !== null;
   useEffect(() => {
@@ -102,7 +107,7 @@ export default function ErasStage({ className = "" }: { className?: string }) {
           type="button"
           aria-pressed={paused}
           onClick={() => setPaused((p) => !p)}
-          className="absolute top-5 right-5 z-10 min-h-9 rounded-full md:top-4 md:right-4 bg-night/80 px-3.5 text-[13px] text-night-ink backdrop-blur-sm transition-colors hover:bg-night"
+          className="absolute top-5 right-5 z-10 min-h-9 rounded-full [body:has(#manifesto-panel:not([hidden]))_&]:hidden md:top-auto md:right-4 md:bottom-4 bg-night/80 px-3.5 text-[13px] text-night-ink backdrop-blur-sm transition-colors hover:bg-night"
         >
           {paused ? "Play motion" : "Pause motion"}
         </button>

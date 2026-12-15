@@ -18,7 +18,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = getProblem((await params).slug);
   if (!p) return {};
-  return { title: `${p.id} · ${p.title} — Matrix Intelligence PBC`, description: p.question };
+  return { title: `${p.id} · ${p.title} — Zero Morphism PBC`, description: p.question };
 }
 
 function Pips({ n, label }: { n: number; label: string }) {

@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 const LINKS = [{ label: "Manifesto", href: "/manifesto" }];
 
 /*
- * The Matrix Intelligence PBC mark: the hyperbolic plane in the Poincaré disk, tiled by regular pentagons with
+ * The Zero Morphism PBC mark: the hyperbolic plane in the Poincaré disk, tiled by regular pentagons with
  * four at every corner (the {5,4} tiling). Every edge is a geodesic, an arc that meets the
  * boundary circle at right angles. The ember tile is the centre; two rings of tiles shrink
  * towards the boundary, which is infinitely far away. Generated, not drawn by hand.
@@ -35,9 +35,9 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 border-b border-rule-soft bg-paper/90 backdrop-blur-md">
       <div className="wrap flex h-[72px] items-center justify-between gap-10">
-        <Link href="/" className="flex items-center gap-2.5 text-ink no-underline" aria-label="Matrix Intelligence PBC home">
+        <Link href="/" className="flex items-center gap-2.5 text-ink no-underline" aria-label="Zero Morphism PBC home">
           <Mark />
-          <span className="font-serif text-[24px] tracking-[-0.01em]">Matrix Intelligence PBC</span>
+          <span className="font-serif text-[24px] tracking-[-0.01em]">Zero Morphism PBC</span>
         </Link>
         <nav aria-label="Main" className="flex gap-8 text-[15px]">
           {LINKS.map((l) => {

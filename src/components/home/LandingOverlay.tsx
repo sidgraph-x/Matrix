@@ -4,6 +4,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Mark } from "@/components/site/Navbar";
 import { ManifestoBody, ManifestoHeader } from "@/components/manifesto/Manifesto";
+import VerticalsTree from "@/components/home/verticals/VerticalsTree";
 
 /*
  * Everything that sits on the landing page's artwork: the logo, the Manifesto link, the hero box
@@ -11,6 +12,9 @@ import { ManifestoBody, ManifestoHeader } from "@/components/manifesto/Manifesto
  * box stays where it is.
  * /#manifesto opens the landing page with the manifesto already showing.
  */
+
+const PITCH =
+  "Zero Morphism PBC is a research lab focused on building meta-cognition systems that enable right to safe intelligence for every human, which learns, understands and stays with you.";
 
 export default function LandingOverlay() {
   const [open, setOpen] = useState(false);
@@ -63,28 +67,24 @@ export default function LandingOverlay() {
 
   return (
     <>
-      <header className="absolute inset-x-0 top-0 z-20 flex items-start justify-between gap-6 px-5 pt-5 md:pr-[calc(4%+20px)] md:pl-[calc(4%+28px)] md:pt-[clamp(28px,5vh,64px)]">
-        <Link href="/" className="flex items-center gap-[0.28em] whitespace-nowrap text-[clamp(20px,3.2vw,56px)] leading-none text-white no-underline [filter:drop-shadow(0_2px_14px_rgba(0,0,0,.55))]">
-          <Mark size="0.8em" />
-          <span className="font-serif tracking-[-0.02em]">Matrix Intelligence PBC</span>
-        </Link>
-      </header>
-
-      <section className="helvetica absolute inset-x-0 bottom-0 bg-white text-black md:right-auto md:left-[4%] md:w-[min(600px,36%)]">
-        <div className="flex flex-col gap-5 p-[clamp(24px,2.6vw,40px)]">
-          <h1 className="m-0 text-balance text-[clamp(28px,2.6vw,40px)] font-bold leading-[1.08] tracking-[-0.01em]">
-            Matrix Intelligence for Humankind
-          </h1>
-          <p className="-mt-2 m-0 text-[clamp(19px,1.6vw,24px)] leading-[1.25]">World beyond scarcity!</p>
-          <p className="m-0 max-w-[50ch] text-[clamp(15px,1.1vw,17px)] leading-[1.55] text-neutral-700">
-            Matrix Intelligence PBC is a research lab focused on building meta-cognition systems that enable right to safe intelligence for every human, which learns, understands and stays with you.
-          </p>
-          <div className="flex flex-wrap gap-3">
+      {/* the name and line, the two actions, and below them S3I and the fields it works in */}
+      <div className="pointer-events-none absolute inset-0 flex flex-col gap-[clamp(14px,2.2vh,28px)]">
+        <header className="flex shrink-0 items-start justify-between gap-6 px-5 pt-5 md:pr-[calc(4%+20px)] md:pl-[calc(4%+28px)] md:pt-[clamp(28px,5vh,64px)]">
+          <div className="text-[clamp(20px,3.2vw,56px)] text-white [filter:drop-shadow(0_2px_14px_rgba(0,0,0,.6))]">
+            <h1 className="m-0 text-[1em] font-normal leading-none">
+              <Link href="/" className="pointer-events-auto flex items-center gap-[0.28em] whitespace-nowrap text-white no-underline">
+                <Mark size="0.8em" />
+                <span className="font-serif tracking-[-0.02em]">Zero Morphism PBC</span>
+              </Link>
+            </h1>
+            <p className="m-0 mt-[0.45em] pl-[2.2em] font-serif text-[max(14px,0.5em)] font-medium leading-tight tracking-[-0.01em] text-white [text-shadow:0_1px_2px_rgba(0,0,0,.95),0_0_18px_rgba(0,0,0,.75)]">World beyond scarcity!</p>
+          </div>
+          <nav aria-label="Actions" className="helvetica pointer-events-auto hidden shrink-0 gap-3 md:flex">
             <a
               href="https://calendar.app.google/F6dGivAPtY61of7k8"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-11 w-fit items-center rounded-[3px] border border-black bg-black px-5 text-[15px] font-medium text-white no-underline hover:bg-white hover:text-black"
+              className="inline-flex min-h-11 items-center rounded-[3px] border border-white bg-white px-5 text-[15px] font-medium text-black no-underline hover:bg-transparent hover:text-white"
             >
               Schedule A Call
             </a>
@@ -93,14 +93,37 @@ export default function LandingOverlay() {
               onClick={show}
               aria-expanded={open}
               aria-controls="manifesto-panel"
-              className="inline-flex min-h-11 w-fit items-center rounded-[3px] border border-black px-5 text-[15px] font-medium text-black no-underline hover:bg-black hover:text-white"
+              className="inline-flex min-h-11 items-center rounded-[3px] border border-white/80 bg-black/25 px-5 text-[15px] font-medium text-white no-underline backdrop-blur-[2px] [text-shadow:0_1px_3px_rgba(0,0,0,.8)] hover:border-white hover:bg-white hover:text-black hover:[text-shadow:none]"
             >
               Read Our Manifesto
             </a>
+          </nav>
+        </header>
+
+        {/* phones: no room for the tree, so the pitch and actions sit in a box at the bottom */}
+        <section className="helvetica pointer-events-auto mt-auto flex flex-col gap-5 bg-white p-6 text-black md:hidden">
+          <p className="m-0 text-[15px] leading-[1.55] text-neutral-700">{PITCH}</p>
+          <div className="flex flex-wrap gap-3">
+            <a href="https://calendar.app.google/F6dGivAPtY61of7k8" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center rounded-[3px] border border-black bg-black px-5 text-[15px] font-medium text-white no-underline">
+              Schedule A Call
+            </a>
+            <a href="/manifesto" onClick={show} aria-expanded={open} aria-controls="manifesto-panel" className="inline-flex min-h-11 items-center rounded-[3px] border border-black px-5 text-[15px] font-medium text-black no-underline">
+              Read Our Manifesto
+            </a>
           </div>
-          <p className="m-0 border-t border-black/15 pt-4 text-[13px] text-neutral-600">© 2026 Matrix Intelligence PBC</p>
-        </div>
-      </section>
+          <p className="m-0 text-[13px] text-neutral-500">© 2026 Zero Morphism PBC</p>
+        </section>
+
+        {/* the tree box: fills the height left, up to a limit, and sits on the bottom edge */}
+        <section aria-label="Where S3I works" className={`helvetica pointer-events-auto relative mt-auto hidden min-h-[240px] flex-1 bg-white text-black md:ml-[4%] md:flex md:max-h-[540px] md:w-[min(1180px,74%)] ${open ? "invisible" : ""}`}>
+          <VerticalsTree
+            covered={open}
+            className="min-w-0 flex-1 px-[clamp(20px,2.4vw,36px)] py-[clamp(16px,2vw,28px)]"
+            intro={<p className="m-0 bg-white/85 text-[clamp(14px,0.95vw,15.5px)] leading-[1.5] text-black">{PITCH}</p>}
+          />
+          <p className="absolute bottom-[clamp(16px,2vw,28px)] left-[clamp(20px,2.4vw,36px)] m-0 text-[12px] text-neutral-500">© 2026 Zero Morphism PBC</p>
+        </section>
+      </div>
 
       {/* the manifesto opens beside the hero box, without moving it */}
       <section
@@ -109,7 +132,7 @@ export default function LandingOverlay() {
         tabIndex={-1}
         aria-labelledby="manifesto-h"
         hidden={!open}
-        className="helvetica absolute inset-x-0 bottom-0 top-[76px] z-30 flex flex-col bg-white text-black outline-none md:left-[43%] md:right-[4%] md:top-[clamp(64px,9vh,96px)]"
+        className="helvetica absolute inset-x-0 bottom-0 top-[76px] z-30 flex flex-col bg-white text-black outline-none md:left-[43%] md:right-[4%] md:top-[clamp(100px,13vh,124px)]"
       >
         <div className="flex justify-end px-[clamp(24px,2.6vw,40px)] pt-4">
           <button

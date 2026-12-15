@@ -19,9 +19,9 @@ const newsreader = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Matrix Intelligence PBC — a research lab for energy, taste and intelligence",
+  title: "Zero Morphism PBC — a research lab for energy, taste and intelligence",
   description:
-    "Matrix Intelligence PBC studies the full stack of personal intelligence: its own energy, its own silicon, its own link to the world, and a model that learns its user. We build it into one machine, the Matrix Intelligence Node.",
+    "Zero Morphism PBC studies the full stack of personal intelligence: its own energy, its own silicon, its own link to the world, and a model that learns its user. We build it into one machine, the Zero Morphism Node.",
   icons: { icon: "/fav.svg" },
 };
 

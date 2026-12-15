@@ -1,8 +1,8 @@
 ---
-title: "Introducing Matrix Intelligence PBC: The Operating System for Energy Infrastructure"
+title: "Introducing Zero Morphism PBC: The Operating System for Energy Infrastructure"
 date: "2026-02-10"
-author: "Matrix Intelligence PBC Team"
-description: "Today we announce Matrix Intelligence PBC, a foundational platform for monitoring, orchestrating, and optimizing energy systems at planetary scale."
+author: "Zero Morphism PBC Team"
+description: "Today we announce Zero Morphism PBC, a foundational platform for monitoring, orchestrating, and optimizing energy systems at planetary scale."
 tags: ["announcement", "infrastructure"]
 ---
 
@@ -12,7 +12,7 @@ Global energy infrastructure is fragmented. Thousands of independent systems —
 
 ## Our Approach
 
-Matrix Intelligence PBC provides a single coherent layer that connects generation, transmission, and consumption. Our platform processes millions of sensor readings per second, applying ML-driven forecasting to optimize grid operations in real-time.
+Zero Morphism PBC provides a single coherent layer that connects generation, transmission, and consumption. Our platform processes millions of sensor readings per second, applying ML-driven forecasting to optimize grid operations in real-time.
 
 ### Key capabilities
 
@@ -26,7 +26,7 @@ Matrix Intelligence PBC provides a single coherent layer that connects generatio
 We're onboarding our first utility partners across North America and Europe. If you're building the future of energy, we'd love to talk.
 
 ```python
-# Connect to the Matrix Intelligence PBC network
+# Connect to the Zero Morphism PBC network
 from matrix import Client
 
 client = Client(api_key="your-key")

@@ -2,8 +2,8 @@ import Link from "next/link";
 import { getAllPosts } from "@/lib/blog";
 
 export const metadata = {
-  title: "Blog — Matrix Intelligence PBC",
-  description: "Research notes, theses and announcements from Matrix Intelligence PBC.",
+  title: "Blog — Zero Morphism PBC",
+  description: "Research notes, theses and announcements from Zero Morphism PBC.",
 };
 
 function fmt(d: string) {
