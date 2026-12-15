@@ -2,15 +2,16 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { S3I, VERTICALS } from "./data";
-import { STAGE_ICONS } from "./icons";
-import { grow, layout, paint, place, type Frame } from "./tree";
+import { SCENES } from "./dither";
+import StageCard, { STAGE_H, STAGE_W } from "./StageCard";
+import { grow, layout, paint, place, type Frame, type Tree } from "./tree";
 
 /*
  * The landing page's tree box: S3I on the left, the trajectories it explores fanning out, and a
  * photo of each field it works in, placed across the tree where its route ends. The tree is drawn
  * once and stays. Focus moves from field to field: its route darkens, the branches it weighed come
- * forward, and two drawings appear along the route, the field's earlier stages, leading to the
- * photo. Pointing at or tabbing to a field shows that one instead. The page's Pause motion button
+ * forward, and two tiles of dithered pixel art appear along the route, the field's earlier stages,
+ * sharpening toward the photo. Pointing at or tabbing to a field shows that one instead. The page's Pause motion button
  * stops it, and with reduced motion it stays on S3I without moving.
  */
 
@@ -19,10 +20,51 @@ const EASE = 5; // how quickly focus crossfades, per second
 const CARD_W = 112; // photo card, px
 const CARD_H = 73;
 
+type Rect = { l: number; t: number; r: number; b: number };
+const overlap = (a: Rect, b: Rect) => Math.max(0, Math.min(a.r, b.r) - Math.max(a.l, b.l)) * Math.max(0, Math.min(a.b, b.b) - Math.max(a.t, b.t));
+
+/**
+ * Where each field's two stage tiles sit, as tile centres. Each sits on a node of its route, near
+ * two fifths and three quarters of the way along: centred on the node, or hanging from it by a
+ * corner marker (below, or above), whichever keeps clear of the pitch, the cube, the photos and
+ * the other tile.
+ */
+function placeStages(f: Frame, tree: Tree, intro: Rect): [number, number][][] {
+  const photo = (k: number): Rect => {
+    const [x, y] = place(f, ...VERTICALS[k].at);
+    return { l: x, t: y - CARD_H / 2 - 22, r: x + CARD_W + 8, b: y + CARD_H / 2 + 4 };
+  };
+  const blocks: [Rect, number][] = [[intro, 12], [{ l: 0, t: f.cy - 50, r: f.x0 + 60, b: f.cy + 50 }, 6], ...VERTICALS.map((_, k): [Rect, number] => [photo(k), 4])];
+  const hangs: [number, number, number][] = [[0, 0, 0], [STAGE_W / 2, STAGE_H / 2 + 22, 900], [-STAGE_W / 2, -STAGE_H / 2, 900]];
+  return tree.paths.map((path, k) => {
+    const labelW = (n: number) => (VERTICALS[k].stages[n].length + 3) * 6.9;
+    const tile = ([x, y]: [number, number], n: number): Rect => ({
+      l: x - STAGE_W / 2 - 8, t: y - STAGE_H / 2 - 22, r: Math.max(x + STAGE_W / 2, x - STAGE_W / 2 + labelW(n)) + 8, b: y + STAGE_H / 2 + 8,
+    });
+    const spots = path.slice(1, -1).flatMap((n, i) => {
+      const [x, y] = place(f, tree.nodes[n].x, tree.nodes[n].y), frac = (i + 1) / (path.length - 1);
+      return hangs.map(([dx, dy, extra]) => ({ at: [x + dx, y + dy] as [number, number], frac, extra }));
+    });
+    const cost = (c: (typeof spots)[number], n: number, aim: number, other?: Rect) => {
+      const r = tile(c.at, n);
+      let sum = blocks.reduce((s, [b, w]) => s + overlap(r, b) * w, 0);
+      sum += (Math.max(0, -r.l) + Math.max(0, r.r - f.w) + Math.max(0, -r.t) + Math.max(0, r.b - f.h)) * 400;
+      if (other) sum += overlap(r, other) * 12;
+      return sum + c.extra + Math.abs(c.frac - aim) * 4000;
+    };
+    const best = (list: typeof spots, n: number, aim: number, other?: Rect) => list.reduce((a, c) => (cost(c, n, aim, other) < cost(a, n, aim, other) ? c : a));
+    const first = best(spots, 0, 0.38);
+    const later = spots.filter((c) => c.frac > first.frac);
+    const second = later.length ? best(later, 1, 0.74, tile(first.at, 0)) : first;
+    return [first.at, second.at];
+  });
+}
+
 export default function VerticalsTree({ covered = false, className = "", intro }: { covered?: boolean; className?: string; intro?: React.ReactNode }) {
   const area = useRef<HTMLDivElement>(null);
   const cv = useRef<HTMLCanvasElement>(null);
-  const [size, setSize] = useState<{ w: number; h: number } | null>(null);
+  const pitch = useRef<HTMLDivElement>(null);
+  const [size, setSize] = useState<{ w: number; h: number; intro: Rect } | null>(null);
   const [auto, setAuto] = useState(-1);
   const [hover, setHover] = useState<number | null>(null);
   const [held, setHeld] = useState(false);
@@ -33,6 +75,7 @@ export default function VerticalsTree({ covered = false, className = "", intro }
 
   const tree = useMemo(() => grow(VERTICALS.map((v) => v.at)), []);
   const frame = useMemo<Frame | null>(() => (size ? layout(size.w, size.h, CARD_W) : null), [size]);
+  const stages = useMemo(() => (frame && size ? placeStages(frame, tree, size.intro) : null), [frame, size, tree]);
   const clock = useRef({ t: 0, last: 0 });
   // focus weights, eased toward the active item each frame
   const weights = useRef({ w: VERTICALS.map(() => 0), all: 1 });
@@ -83,8 +126,14 @@ export default function VerticalsTree({ covered = false, className = "", intro }
   useEffect(() => {
     const el = area.current;
     if (!el) return;
-    const ro = new ResizeObserver(() => setSize({ w: el.clientWidth, h: el.clientHeight }));
+    // the tree's size, and where the pitch sits over it, which the stage tiles keep clear of
+    const ro = new ResizeObserver(() => {
+      const a = el.getBoundingClientRect(), b = pitch.current?.getBoundingClientRect();
+      const box = b ? { l: b.left - a.left, t: b.top - a.top, r: b.right - a.left, b: b.bottom - a.top } : { l: 0, t: 0, r: 0, b: 0 };
+      setSize({ w: el.clientWidth, h: el.clientHeight, intro: box });
+    });
     ro.observe(el);
+    if (pitch.current) ro.observe(pitch.current);
     return () => ro.disconnect();
   }, []);
 
@@ -136,26 +185,15 @@ export default function VerticalsTree({ covered = false, className = "", intro }
           <ul aria-label="Fields S3I works in" className="m-0 list-none p-0">
             {VERTICALS.map((v, k) => {
               const on = active === k;
+              // while one field is in focus (on its turn, or pointed at) the others fade right back
+              const faded = active >= 0 && active !== k;
               const [x, y] = place(frame, ...v.at);
               return (
                 <li key={v.key}>
                   {/* the earlier stages, drawn along the route while it is in focus */}
-                  {tree.stages[k].map((n, s) => {
-                    const [sx, sy] = place(frame, tree.nodes[n].x, tree.nodes[n].y);
-                    return (
-                      <span
-                        key={s}
-                        aria-hidden="true"
-                        className={`pointer-events-none absolute flex -translate-1/2 flex-col items-center gap-1 transition-[opacity,transform] duration-500 ${on ? "scale-100 opacity-100" : "scale-75 opacity-0"}`}
-                        style={{ left: sx, top: sy + 11 }}
-                      >
-                        <span className="size-[34px] border border-black bg-white p-[5px] text-black shadow-[0_6px_16px_-8px_rgba(0,0,0,.5)]">
-                          {STAGE_ICONS[v.key][s]}
-                        </span>
-                        <span className="whitespace-nowrap bg-white/90 px-1 text-[10.5px] leading-tight text-neutral-600">{v.stages[s]}</span>
-                      </span>
-                    );
-                  })}
+                  {stages?.[k].map(([sx, sy], n) => (
+                    <StageCard key={n} scene={SCENES[v.key][n]} stage={n as 0 | 1} label={v.stages[n]} on={on} still={still} x={sx} y={sy} />
+                  ))}
                   {/* the field itself: its photo where the route ends */}
                   <button
                     type="button"
@@ -164,7 +202,7 @@ export default function VerticalsTree({ covered = false, className = "", intro }
                     onPointerLeave={leave(k)}
                     onFocus={enter(k)}
                     onBlur={leave(k)}
-                    className="group absolute flex cursor-default flex-col items-start gap-1 border-0 bg-transparent p-0 text-left"
+                    className={`group absolute flex cursor-default flex-col items-start gap-1 border-0 bg-transparent p-0 text-left transition-[opacity,filter] duration-300 ${faded ? "opacity-20 grayscale" : "opacity-100"}`}
                     style={{ left: x + 4, top: y - CARD_H / 2 - 20, width: CARD_W }}
                   >
                     <span className={`whitespace-nowrap rounded-[2px] px-1 py-0.5 text-[12px] leading-none transition-colors ${on ? "bg-black text-white" : "bg-white/90 text-neutral-800"}`}>
@@ -202,7 +240,7 @@ export default function VerticalsTree({ covered = false, className = "", intro }
         )}
       </div>
       {/* what S3I does in the field in focus, in the corner the fan leaves empty */}
-      <div className="pointer-events-none absolute top-[clamp(16px,2vw,28px)] left-[clamp(20px,2.4vw,36px)] flex w-[min(460px,44%)] flex-col gap-3">
+      <div ref={pitch} className="pointer-events-none absolute top-[clamp(16px,2vw,28px)] left-[clamp(20px,2.4vw,36px)] flex w-[min(460px,44%)] flex-col gap-3">
         {intro}
         <p id="field-line" aria-live="off" className="m-0 bg-white/85 text-[13.5px] leading-[1.45] text-neutral-700">
           <span className="font-bold text-black">{item.name}</span>{" "}

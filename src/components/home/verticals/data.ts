@@ -3,8 +3,8 @@
  *
  * `at` places the field on the tree in its unit space: x from 0 (S3I) to 1 (the right edge), y
  * from -1 (top) to 1 (bottom). The tree grows a route to each one, so moving a field is only a
- * matter of changing `at`. `stages` are the two steps drawn along that route before the photo,
- * oldest first (their drawings are in icons.tsx). Photos are from Unsplash, under its licence:
+ * matter of changing `at`. `stages` name the two steps drawn along that route before the photo,
+ * oldest first (their pixel-art scenes are in dither.ts). Photos are from Unsplash, under its licence:
  * nuclear C82jAEQkfE0 (Nicolas Hippert), cyber EUsVwEOsblE (Adi Goldstein), finance fiXLQXAhCfk
  * (Maxim Hopman), design o2TRWThve_I (Kelly Sikkema), healthcare U4FyCp3-KzY (Piron Guillaume),
  * law kIM48Mpp9iY (Albert Stoynov), materials lD_jCagLrys (xing bowen), public p7av1ZhKGBQ

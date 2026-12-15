@@ -13,8 +13,7 @@ export type Tree = {
   ends: number[]; // each field's node
   paths: number[][]; // each field's route, from S3I
   alts: number[][]; // the branches each route weighed
-  stages: [number, number][]; // the two nodes on each route where its earlier stages are drawn
-  fixed: Set<number>; // nodes that hold still, since something sits on them
+  fixed: Set<number>; // nodes on a route, which hold still since stages and photos sit on them
 };
 export type Frame = { w: number; h: number; x0: number; x1: number; cy: number; hy: number; cube: number };
 
@@ -116,9 +115,7 @@ export function grow(fields: [number, number][], seed = 11): Tree {
     }
     return out;
   });
-  // the earlier stages sit about two fifths and seven tenths of the way along each route
-  const stages = paths.map((p): [number, number] => [p[Math.round((p.length - 1) * 0.4)], p[Math.round((p.length - 1) * 0.72)]]);
-  return { nodes, ends, paths, alts, stages, fixed: new Set([...ends, ...stages.flat()]) };
+  return { nodes, ends, paths, alts, fixed: new Set(paths.flat()) };
 }
 
 const CUBE_V = [[-1, -1, -1], [1, -1, -1], [1, 1, -1], [-1, 1, -1], [-1, -1, 1], [1, -1, 1], [1, 1, 1], [-1, 1, 1]];
